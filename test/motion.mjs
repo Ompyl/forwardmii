@@ -1,9 +1,9 @@
 // node test/motion.mjs <folders or files>: cards to points and back, and every movement of real icons and banners through the cards
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { W } from '../js/core/index.js';
-import '../js/de.js';
-import { Doc } from '../js/doc.js';
-import { CHANNELS, EASES, points, recognise } from '../js/motion.js';
+for (const f of ['text', 'de', 'crypto', 'format', 'render', 'wad', 'launch', 'check', 'build', 'layout']) await import(`../js/${f}.js`);
+const W = globalThis.W,
+  { Doc } = await import('../js/editor/doc.js'),
+  { CHANNELS, EASES, points, recognise } = await import('../js/editor/motion.js');
 
 let fail = 0,
   done = 0;

@@ -1,127 +1,49 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>ForwardMii: change Wii channels in your browser</title>
-    <meta
-      name="description"
-      content="Open a Wii channel (WAD) and change its name, icon, banner, movements, music and what it starts. Runs entirely in your browser, nothing is uploaded."
-    />
-    <link rel="canonical" href="https://ompyl.github.io/forwardmii/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://ompyl.github.io/forwardmii/" />
-    <meta property="og:title" content="ForwardMii: change Wii channels in your browser" />
-    <meta
-      property="og:description"
-      content="Open a Wii channel (WAD) and change its name, icon, banner, movements, music and what it starts. Runs entirely in your browser."
-    />
-    <meta property="og:image" content="https://ompyl.github.io/forwardmii/docs/editor.jpg" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#ced0d8" />
-    <link rel="icon" href="icon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256" />
-    <link rel="stylesheet" href="style.css?v=d0f29e85" />
-    <!-- modules -->
-    <script type="importmap">
-      {
-        "imports": {
-          "./js/channel.js": "./js/channel.js?v=d16c5a7c",
-          "./js/core/build.js": "./js/core/build.js?v=31f50e11",
-          "./js/core/check.js": "./js/core/check.js?v=06ac1560",
-          "./js/core/crypto.js": "./js/core/crypto.js?v=a89f2a02",
-          "./js/core/format.js": "./js/core/format.js?v=a7ecb714",
-          "./js/core/index.js": "./js/core/index.js?v=ca744c5e",
-          "./js/core/launch.js": "./js/core/launch.js?v=63325ed3",
-          "./js/core/layout.js": "./js/core/layout.js?v=c66a3dd1",
-          "./js/core/render.js": "./js/core/render.js?v=3b59ca5c",
-          "./js/core/screen.js": "./js/core/screen.js?v=9696d0bc",
-          "./js/core/text.js": "./js/core/text.js?v=f2b3db58",
-          "./js/core/wad.js": "./js/core/wad.js?v=2d5482ba",
-          "./js/de.js": "./js/de.js?v=be8b7fea",
-          "./js/demo.js": "./js/demo.js?v=1130898d",
-          "./js/doc.js": "./js/doc.js?v=dc9a299b",
-          "./js/editor.js": "./js/editor.js?v=ca5c1e59",
-          "./js/focus.js": "./js/focus.js?v=df98a27f",
-          "./js/keys.js": "./js/keys.js?v=cd68b0f9",
-          "./js/motion.js": "./js/motion.js?v=30db6e75",
-          "./js/moves.js": "./js/moves.js?v=6840e4d6",
-          "./js/music.js": "./js/music.js?v=db7247ae",
-          "./js/pages.js": "./js/pages.js?v=efb429d9",
-          "./js/sound.js": "./js/sound.js?v=1a75af6c",
-          "./js/texts.js": "./js/texts.js?v=69f621b9",
-          "./js/ui.js": "./js/ui.js?v=0cdf3ee6"
-        }
-      }
-    </script>
-    <script type="module" src="js/app.js?v=9d86e8fe"></script>
-    <!-- /modules -->
-  </head>
-  <body>
-    <svg width="0" height="0" class="defs" aria-hidden="true">
-      <defs>
-        <clipPath id="cell" clipPathUnits="objectBoundingBox"><path transform="scale(.00570776 .01041667)" /></clipPath>
-        <clipPath id="tube" clipPathUnits="objectBoundingBox"><path /></clipPath>
-        <path id="tube-line" vector-effect="non-scaling-stroke" />
-        <path id="cell-line" vector-effect="non-scaling-stroke" />
-      </defs>
-    </svg>
-    <main>
-      <header>
-        <button type="button" id="brand" data-act="home">ForwardMii</button
-        ><span id="motto" data-t>Change Wii channels in your browser</span>
-        <button type="button" class="ib" data-act="help">
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 6.500h18v11H3zM6.500 10h.1M10 10h.1M13.500 10h.1M17 10h.1M8 14h8" /></svg
-          ><span data-t>Keyboard shortcuts</span></button
-        ><button type="button" class="ib" popovertarget="settings">
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M4 7h7M17 7h3M4 17h3M13 17h7M14 4.300a2.700 2.700 0 1 0 0 5.400 2.700 2.700 0 0 0 0-5.400M10 14.300a2.700 2.700 0 1 0 0 5.400 2.700 2.700 0 0 0 0-5.400"
-            /></svg
-          ><span data-t>Settings</span></button
-        ><button type="button" id="night" class="ib" data-act="night" aria-pressed="false"><span data-t>Dark</span></button>
-      </header>
-      <nav id="list"></nav>
-      <section id="panel">
-        <div id="tabs" hidden></div>
-        <div id="side"></div>
-      </section>
-    </main>
-    <p id="say" role="status"></p>
-    <dialog id="help"></dialog>
-    <form id="settings" popover>
-      <label
-        ><span data-t>This page in</span>
-        <select id="ui">
-          <option value="en">English</option>
-          <option value="de">Deutsch</option>
-        </select></label
-      >
-      <label
-        ><span data-t>Your Wii</span>
-        <select id="region">
-          <option value="EU" data-t>Europe</option>
-          <option value="US" data-t>USA</option>
-          <option value="JP" data-t>Japan</option>
-          <option value="KR" data-t>Korea</option>
-        </select></label
-      >
-      <label
-        ><span data-t>Wii language</span>
-        <select id="lang">
-          <option value="GER" data-t>German</option>
-          <option value="ENG" data-t>English</option>
-          <option value="FRA" data-t>French</option>
-          <option value="SPA" data-t>Spanish</option>
-          <option value="ITA" data-t>Italian</option>
-          <option value="NED" data-t>Dutch</option>
-          <option value="JPN" data-t>Japanese</option>
-        </select></label
-      >
-      <label><span data-t>Picture format</span> <button type="button" id="aspect">16:9</button></label>
-      <label><span data-t>Volume</span> <input type="range" id="vol" min="0" max="100" /></label>
-    </form>
-    <input type="file" id="file" hidden />
-    <noscript>This page needs JavaScript.</noscript>
-  </body>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ForwardMii: make and edit Wii channels in your browser</title>
+<meta name="description" content="Turn Wii games into channels for the Wii Menu, and change the name, icon, banner, music and start program of existing WADs. Runs entirely in your browser.">
+<link rel="canonical" href="https://ompyl.github.io/forwardmii/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ompyl.github.io/forwardmii/">
+<meta property="og:title" content="ForwardMii: make and edit Wii channels in your browser"><meta property="og:description" content="Turn Wii games into channels for the Wii Menu, and change the name, icon, banner, music and start program of existing WADs. Runs entirely in your browser.">
+<meta property="og:image" content="https://ompyl.github.io/forwardmii/docs/start.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ced0d8">
+<link rel="icon" href="icon.ico" sizes="16x16 24x24 32x32 48x48 64x64 128x128 256x256">
+<link rel="stylesheet" href="style.css?v=a25553d7"><link rel="stylesheet" href="editor.css?v=530cd8a1">
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs><clipPath id="cell" clipPathUnits="objectBoundingBox"><path transform="scale(.00570776 .01041667)"/></clipPath><clipPath id="tube" clipPathUnits="objectBoundingBox"><path/></clipPath><path id="tube-line" vector-effect="non-scaling-stroke"/><path id="cell-line" vector-effect="non-scaling-stroke"/></defs></svg>
+<main>
+  <header><button type="button" id="brand">ForwardMii</button><span id="motto" data-t>Make and edit Wii channels</span>
+    <button type="button" id="gear" class="ib" popovertarget="settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7M17 7h3M4 17h3M13 17h7M14 4.300a2.700 2.700 0 1 0 0 5.400 2.700 2.700 0 0 0 0-5.400M10 14.300a2.700 2.700 0 1 0 0 5.400 2.700 2.700 0 0 0 0-5.400"/></svg><span data-t>Settings</span></button><button type="button" id="night" class="ib" aria-pressed="false"><span data-t>Dark</span></button></header>
+  <nav id="list"></nav>
+  <section id="panel"><ol id="path" hidden></ol><ol id="steps" hidden></ol><div id="side"></div><div id="shelf" hidden></div><div id="acts"></div></section>
+</main>
+<p id="say" role="status"></p>
+<form id="settings" popover>
+  <label><span data-t>Console</span> <select id="region"><option value="EU" data-t>Europe</option><option value="US">USA</option><option value="JP">Japan</option><option value="KR">Korea</option></select></label>
+  <label><span data-t>Language</span> <select id="lang"><option value="GER" data-t>German</option><option value="ENG" data-t>English</option><option value="FRA" data-t>French</option><option value="SPA" data-t>Spanish</option><option value="ITA" data-t>Italian</option><option value="NED" data-t>Dutch</option><option value="JPN" data-t>Japanese</option></select></label>
+  <label><span data-t>Picture format</span> <button type="button" id="aspect">16:9</button></label>
+  <label><span data-t>Volume</span> <input type="range" id="vol" min="0" max="100"></label>
+  <label><span data-t>Menu music</span> <input type="checkbox" id="music"></label>
+</form>
+<input type="file" id="wads" accept=".wad,.bnr,.app" multiple hidden><input type="file" id="dir" webkitdirectory hidden><input type="file" id="game" accept=".iso,.wbfs,.ciso,.wbf1,.wbf2" multiple hidden><input type="file" id="games" accept=".iso,.wbfs,.ciso,.wbf1,.wbf2" multiple hidden><input type="file" id="looks" accept=".wad,.bnr,.app,.iso,.wbfs,.ciso,.wbf1,.wbf2" multiple hidden><input type="file" id="one" hidden>
+<script src="js/text.js?v=27f2b10a"></script><script src="js/de.js?v=a9d16fa4"></script><script src="js/config.js?v=36e7c20b"></script><script src="js/crypto.js?v=75c7a9d1"></script><script src="js/format.js?v=c0383aa6"></script><script src="js/render.js?v=b319de3b"></script><script src="js/wad.js?v=627f61a6"></script><script src="js/launch.js?v=7f2f0457"></script><script src="js/check.js?v=974c7971"></script><script src="js/build.js?v=f57d8a2b"></script><script src="js/disc.js?v=68519981"></script><script src="js/menu.js?v=1e5001dc"></script><script src="js/drawn.js?v=0d1abdee"></script>
+<script src="js/music.js?v=3314600e"></script><script src="js/parts.js?v=5e60ec9e"></script><script src="js/seq.js?v=3e507bc6"></script><script src="js/clip.js?v=4dbe4ce0"></script><script src="js/order.js?v=2b49d4f2"></script><script src="js/layout.js?v=c66a3dd1"></script><script src="js/loop.js?v=f0a2a211"></script><script src="js/ui.js?v=55f3a39a"></script><!-- editor -->
+<script type="importmap">{ "imports": {
+  "./js/editor/doc.js": "./js/editor/doc.js?v=d365a94e",
+  "./js/editor/editor.js": "./js/editor/editor.js?v=922fc713",
+  "./js/editor/focus.js": "./js/editor/focus.js?v=df98a27f",
+  "./js/editor/keys.js": "./js/editor/keys.js?v=07b2b947",
+  "./js/editor/kit.js": "./js/editor/kit.js?v=3eef01ba",
+  "./js/editor/motion.js": "./js/editor/motion.js?v=7ac2e40a",
+  "./js/editor/moves.js": "./js/editor/moves.js?v=ccb3e7de",
+  "./js/editor/texts.js": "./js/editor/texts.js?v=b4d23849"
+} }</script>
+<script type="module" src="js/editor/main.js?v=5deeff9b"></script>
+<!-- /editor -->
+<script defer src="js/app.js?v=596af984"></script>
+</body>
 </html>

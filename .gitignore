@@ -1,6 +1,7 @@
-node_modules/
 local/
-.claude/
+__pycache__/
 *.wad
 *.bnr
 *.lnk
+forwarder/build/
+PROJEKT.md

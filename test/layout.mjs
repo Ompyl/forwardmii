@@ -1,7 +1,6 @@
 // node test/layout.mjs <folders with WADs>: writes the layouts and movements of real icons and banners again, changes them and compares
 import { readFileSync, readdirSync } from 'node:fs';
-await import('../js/core/index.js');
-await import('../js/de.js');
+for (const f of ['text', 'de', 'crypto', 'format', 'render', 'wad', 'launch', 'check', 'build', 'layout']) await import(`../js/${f}.js`);
 const W = globalThis.W,
   same = (a, b) => a.length === b.length && Buffer.compare(a, b) === 0,
   J = JSON.stringify;
